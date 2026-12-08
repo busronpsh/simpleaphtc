@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>SIMPEL RTL APHTC</title>
+<meta name="claude:search" content="Aplikasi pengumpulan laporan RTL APHTC TPK GIS Kabupaten Serang. Peserta mengirim tautan bukti lima laporan, fasilitator membuat akun dan memantau progres. Tema gelap dengan warna ungu.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#120e1f;--card:#1c1630;--card2:#271f42;--line:#35294f;--text:#f1edfb;--mut:#a79fc0;--pri:#8b5cf6;--pri2:#a78bfa;--hero1:#7c3aed;--hero2:#9d6bff;--ok:#22a55b;--wait:#f5b324;--bad:#e5484d;--none:#cfc8e0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Plus Jakarta Sans","Segoe UI",Roboto,sans-serif;line-height:1.5}
+.wrap{max-width:720px;margin:0 auto;padding:16px}
+.hero{background:linear-gradient(135deg,var(--hero1),var(--hero2));border-radius:28px;padding:28px 22px;margin-bottom:16px}
+.hero h1,.hero h2{margin:0 0 6px;font-size:26px}.hero p{margin:4px 0}
+.center{text-align:center}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px;margin-bottom:16px}
+.card h3{margin:0 0 12px;font-size:20px}
+label{display:block;font-weight:600;margin:12px 0 6px}
+input,textarea,select{width:100%;background:#0e0a19;border:1px solid var(--line);border-radius:16px;color:var(--text);padding:14px;font:inherit}
+input:focus,textarea:focus,select:focus,button:focus-visible{outline:2px solid var(--pri2);outline-offset:2px}
+textarea{min-height:90px;resize:vertical}
+button{font:inherit;cursor:pointer;border:0;border-radius:16px;padding:12px 20px;font-weight:600;background:var(--pri);color:#fff}
+button.sec{background:var(--card2);color:var(--pri2)}
+button.full{width:100%;margin-top:16px;padding:14px}
+.top{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--card)}
+.top b{color:var(--pri2);font-size:19px;flex:1}.top span{color:var(--mut)}
+.nav{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.nav button{background:var(--card2);color:var(--pri2)}.nav button.on{background:var(--pri);color:#fff}
+.muted{color:var(--mut)}
+ol{padding-left:22px}li{margin-bottom:6px}
+.bar{height:12px;background:var(--card2);border-radius:8px;overflow:hidden;display:flex;margin:6px 0 16px}
+.bar i{display:block;height:100%}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.chip{display:inline-block;padding:4px 12px;border-radius:14px;background:var(--card2);color:var(--mut);font-size:14px;font-weight:600}
+.chip.s-approved{background:#17402b;color:#6ee7a0}.chip.s-pending{background:#4a3a0f;color:#fcd34d}.chip.s-revise{background:#4d1f22;color:#fca5a5}
+.legend span{display:inline-block;margin-right:12px;font-size:14px;color:var(--mut)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+.toast{position:fixed;left:50%;bottom:calc(30px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#ece7fb;color:#1c1630;padding:14px 22px;border-radius:24px;z-index:30;max-width:85%}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center;z-index:20}
+.sheet{background:var(--card);border-radius:28px 28px 0 0;padding:24px;width:100%;max-width:720px;max-height:80%;overflow:auto}
+.hide{display:none}.note{background:#4d1f22;color:#fecaca;border-radius:14px;padding:10px 14px;margin:8px 0;font-size:14px}
+.donut{width:180px;height:180px;margin:0 auto;display:block}
+.pill{font-size:14px;background:rgba(255,255,255,.2);border-radius:16px;padding:6px 14px;display:inline-block;margin:4px 6px 0 0}
+.foot{text-align:center;color:var(--mut);margin:24px 0}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+var TYPES=[
+{k:'video',e:'🎬',n:'Video Praktik Baik',sub:'Maksimal 90 detik, vertikal 9:16',d:'Unggah video praktik baik (60–90 detik, vertikal 9:16, memakai tagar #DigitalisasiPembelajaranSD2026 #TeknologiBersahabatAnakSDHebat #PendidikanBermutuUntukSemua #KemendikdasmenRAMAH) ke Instagram, Facebook, YouTube, atau TikTok, lalu tempel satu tautannya di bawah.',l:'Tautan video (Instagram / Facebook / YouTube / TikTok)'},
+{k:'internal',e:'🏫',n:'Pengimbasan Internal',sub:'Di sekolah sendiri',d:'Gabungkan laporan dan dokumentasi pengimbasan di sekolah sendiri dalam satu dokumen atau folder Google Drive (akses: Siapa saja yang memiliki link), lalu tempel tautannya.',l:'Tautan laporan & dokumentasi pengimbasan internal'},
+{k:'eksternal',e:'🤝',n:'Pengimbasan Eksternal',sub:'Di sekolah lain / kecamatan',d:'Gabungkan laporan dan dokumentasi pengimbasan di sekolah lain/kecamatan dalam satu dokumen atau folder Google Drive (akses: Siapa saja yang memiliki link), lalu tempel tautannya.',l:'Tautan laporan & dokumentasi pengimbasan eksternal'},
+{k:'rppm',e:'💻',n:'RPPM Berbasis Digital',sub:'Perencanaan pembelajaran digital',d:'Tempel tautan dokumen RPPM berbasis digital (Google Docs / Drive / PDF).',l:'Tautan dokumen RPPM berbasis digital'},
+{k:'akhir',e:'📘',n:'Laporan Akhir',sub:'Laporan akhir pelaksanaan RTL',d:'Tempel tautan laporan akhir pelaksanaan RTL (Google Docs / Drive / PDF).',l:'Tautan laporan akhir'}];
+var ST={none:['✖ Belum diisi','','#cfc8e0'],pending:['⏳ Menunggu verifikasi','s-pending','#f5b324'],approved:['✔ Disetujui','s-approved','#22a55b'],revise:['↺ Perlu revisi','s-revise','#e5484d']};
+var DB={users:[],subs:{},deadline:'2026-12-31',admin:{u:'admin',p:'123456',name:'Admin'}};
+var dbh=null;
+function save(){if(!dbh){try{localStorage.setItem('simpel-db',JSON.stringify(DB))}catch(e){}}}
+function fail(){toast('Gagal menyimpan, coba lagi')}
+function wUser(a){if(dbh)dbh.doc('users/'+a.u).set(a).catch(fail);else save()}
+function wSub(u,k){var s=DB.subs[u][k];if(dbh)dbh.doc('subs/'+u+'__'+k).set({u:u,k:k,url:s.url,status:s.status,note:s.note||''}).catch(fail);else save()}
+function wDl(){if(dbh)dbh.doc('settings/main').set({deadline:DB.deadline}).catch(fail);else save()}
+function sync(){var a=document.activeElement;if(a&&/INPUT|TEXTAREA/.test(a.tagName))return;render()}
+(async function(){
+ try{var c=null;
+  if(c){dbh=c;
+   dbh.collection('users').onSnapshot(function(s){DB.users=s.docs.map(function(d){return Object.assign({},d.data())});sync()});
+   dbh.collection('subs').onSnapshot(function(s){var m={};s.docs.forEach(function(d){var x=d.data();(m[x.u]=m[x.u]||{})[x.k]={url:x.url,status:x.status,note:x.note||''}});DB.subs=m;sync()});
+   dbh.doc('settings/main').onSnapshot(function(s){if(s.exists)DB.deadline=s.data().deadline;sync()});
+  }
+ }catch(e){dbh=null}
+ if(!dbh){try{var r=localStorage.getItem('simpel-db');if(r)DB=JSON.parse(r)}catch(e){}}
+ render();
+})();
+var me=null,view='home',tab='rekap',modal=null;
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function toast(t){var d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(function(){d.remove()},2500)}
+function getSub(u,k){return (DB.subs[u]||{})[k]||null}
+function stat(u,k){var s=getSub(u,k);return s?s.status:'none'}
+function daysLeft(){var d=new Date(DB.deadline+'T23:59:59');return Math.max(0,Math.ceil((d-new Date())/864e5))}
+function login(){
+ var u=$('lu').value.trim().toLowerCase(),p=$('lp').value;
+ if(u===DB.admin.u&&p===DB.admin.p){me={u:u,name:'Admin',admin:true};tab='rekap';render();return}
+ var x=DB.users.filter(function(a){return a.u===u&&a.p===p})[0];
+ if(!x){toast('Username atau password salah');return}
+ me={u:x.u,name:x.name.split(' ')[0],admin:false,school:x.school,kec:x.kec};view='home';render();
+}
+function logout(){me=null;render()}
+function submitLink(k){
+ var v=$('lnk').value.trim();
+ if(!/^https?:\/\/\S+\.\S+/.test(v)){toast('Tautan harus diawali https://');return}
+ DB.subs[me.u]=DB.subs[me.u]||{};DB.subs[me.u][k]={url:v,status:'pending',note:''};wSub(me.u,k);toast('Tautan terkirim');render();
+}
+function gen(name){return name.toLowerCase().replace(/[^a-z ]/g,'').trim().split(/\s+/).slice(0,2).join('.')}
+function mkAccounts(){
+ var lines=$('bulk').value.split('\n').map(function(s){return s.trim()}).filter(Boolean),out=[];
+ lines.forEach(function(l){
+  var p=l.split(',').map(function(s){return s.trim()});
+  if(p.length<4)return;
+  var u=(p[4]||gen(p[0])).toLowerCase(),pw=p[5]||String(Math.floor(100000+Math.random()*900000));
+  var base=u,n=2;while(DB.users.some(function(a){return a.u===u}))u=base+(n++);
+  var acc={u:u,p:pw,name:p[0],school:p[1],kec:p[2],wa:p[3]};DB.users.push(acc);wUser(acc);out.push({name:p[0],u:u,p:pw});
+ });
+ if(!out.length){toast('Format: Nama, Sekolah, Kecamatan, No. WhatsApp');return}
+ save();modal=out;$('bulk').value='';render();
+}
+function setStatus(u,k,s){
+ var sub=getSub(u,k);if(!sub)return;
+ var n=$('n_'+u+'_'+k),note=n?n.value.trim():'';
+ if(s==='revise'&&!note){toast('Tulis catatan revisi dulu');return}
+ sub.status=s;sub.note=s==='revise'?note:'';wSub(u,k);render();
+}
+function resetPw(u){var a=DB.users.filter(function(x){return x.u===u})[0];a.p=String(Math.floor(100000+Math.random()*900000));wUser(a);modal=[{name:a.name,u:a.u,p:a.p}];render()}
+function copyModal(){
+ var t=modal.map(function(m){return m.name+' | '+m.u+' | '+m.p}).join('\n');
+ try{navigator.clipboard.writeText(t).then(function(){toast('Tersalin')},function(){toast('Salin manual dari tabel')})}catch(e){toast('Salin manual dari tabel')}
+}
+function saveDeadline(){DB.deadline=$('dl').value;wDl();toast('Batas waktu tersimpan');render()}
+
+function loginView(){return '<div class="wrap"><div class="hero center"><div style="font-size:46px">🎓</div><h1>SIMPEL RTL APHTC</h1><p>TPK GIS Kabupaten Serang</p></div>'+
+'<div class="card"><h3>Masuk</h3><label for="lu">Username</label><input id="lu" autocomplete="username" autocapitalize="none" placeholder="contoh: siti.aminah"><label for="lp">Password</label><input id="lp" type="password" inputmode="numeric" placeholder="6 angka dari fasilitator"><button class="full" onclick="login()">Masuk</button></div>'+
+'<div class="card"><h3>📋 Petunjuk masuk</h3><ol><li><b>Peserta:</b> username dan password dibagikan oleh fasilitator/panitia. Contoh username: <b>siti.aminah</b> (huruf kecil, tanpa spasi). Password berupa 6 angka.</li><li>Ketik persis seperti yang diberikan. Username tidak peka huruf besar/kecil, tetapi password harus sama persis.</li><li>Setelah masuk, pilih menu laporan (Video, Imbas Internal, Imbas Eksternal, RPPM, Laporan Akhir), tempel <b>satu tautan</b> bukti, lalu klik <b>Kirim link bukti</b>.</li><li>Pastikan tautan Google Drive/Docs diatur <b>Siapa saja yang memiliki link dapat melihat</b>, agar bisa dibuka fasilitator.</li><li>Pantau status laporan di menu <b>Beranda</b>. Jika ada catatan revisi, perbaiki lalu kirim ulang.</li><li>Lupa password? Hubungi fasilitator untuk reset.</li><li><b>Fasilitator:</b> masuk memakai akun admin yang diberikan pengembang.</li></ol></div>'+foot()+'</div>'}
+function foot(){return '<div class="foot">Tim pengembang : Busron, M. Pd @2026'+'</div>'}
+function topbar(){return '<div class="top"><span style="font-size:22px">🎓</span><b>SIMPEL RTL APHTC</b><span>'+esc(me.name)+'</span><button class="sec" onclick="logout()">Keluar</button></div>'}
+
+function pct(n,t){return t?Math.round(n*100/t):0}
+function adminView(){
+ var U=DB.users,N=U.length;
+ var nav=[['rekap','📊 Rekap'],['peserta','👥 Peserta'],['belum','🔔 Belum mengumpulkan'],['akun','🔑 Akun Peserta']].map(function(t){return '<button class="'+(tab===t[0]?'on':'')+'" onclick="tab=\''+t[0]+'\';render()">'+t[1]+'</button>'}).join('');
+ var h='<div class="wrap"><div class="hero"><h2>Dasbor Fasilitator</h2><p>Pantau pengumpulan RTL APHTC TPK GIS Kab. Serang</p></div><div class="nav">'+nav+'</div>';
+ if(tab==='rekap'){
+  var tot={approved:0,pending:0,revise:0,none:0};
+  h+='<div class="card">';
+  TYPES.forEach(function(t){
+   var c={approved:0,pending:0,revise:0,none:0};U.forEach(function(a){c[stat(a.u,t.k)]++;tot[stat(a.u,t.k)]++});
+   var sudah=N-c.none;
+   h+='<div class="row"><b>'+t.e+' '+t.n+'</b><span class="muted">'+sudah+' sudah ('+pct(sudah,N)+'%) · '+c.none+' belum ('+pct(c.none,N)+'%)</span></div><div class="bar">'+['approved','pending','revise'].map(function(s){return '<i style="width:'+pct(c[s],N)+'%;background:'+ST[s][2]+'"></i>'}).join('')+'</div>';
+  });
+  h+='<div class="legend">'+Object.keys(ST).map(function(s){return '<span><i style="background:'+ST[s][2]+'"></i>'+ST[s][0].slice(2)+'</span>'}).join('')+'</div></div>';
+  var T=N*5,off=0,R=70,C=2*Math.PI*R,arcs='';
+  ['approved','pending','revise','none'].forEach(function(s){var len=T?C*tot[s]/T:(s==='none'?C:0);arcs+='<circle r="'+R+'" cx="90" cy="90" fill="none" stroke="'+ST[s][2]+'" stroke-width="26" stroke-dasharray="'+len+' '+(C-len)+'" stroke-dashoffset="'+(-off)+'" transform="rotate(-90 90 90)"/>';off+=len});
+  h+='<div class="card"><h3>Komposisi status</h3><svg class="donut" viewBox="0 0 180 180">'+arcs+'</svg></div>';
+  var kec={};U.forEach(function(a){var k=a.kec||'-';kec[k]=kec[k]||{n:0,s:0};kec[k].n+=5;TYPES.forEach(function(t){if(stat(a.u,t.k)==='approved')kec[k].s++})});
+  h+='<div class="card"><h3>Progres per kecamatan</h3>'+(Object.keys(kec).length?Object.keys(kec).map(function(k){return '<div class="row"><b>'+esc(k)+'</b><span class="muted">'+pct(kec[k].s,kec[k].n)+'% disetujui</span></div><div class="bar"><i style="width:'+pct(kec[k].s,kec[k].n)+'%;background:var(--ok)"></i></div>'}).join(''):'<p class="muted">Belum ada data.</p>')+'</div>';
+  h+='<h3 style="margin:24px 0 12px;font-size:22px">Pengaturan</h3><div class="card"><label for="dl">Batas akhir pengumpulan</label><div class="row" style="flex-wrap:nowrap"><input id="dl" type="date" value="'+DB.deadline+'"><button onclick="saveDeadline()" style="white-space:normal">Simpan batas waktu</button></div></div>';
+ }
+ if(tab==='peserta'){
+  h+='<div class="card"><h3>Peserta ('+N+')</h3>'+(N?'':'<p class="muted">Belum ada peserta. Buat akun di menu Akun Peserta.</p>');
+  U.forEach(function(a){
+   h+='<div style="border-top:1px solid var(--line);padding:12px 0"><b>'+esc(a.name)+'</b><div class="muted">'+esc(a.school)+' · Kec. '+esc(a.kec)+'</div>';
+   TYPES.forEach(function(t){var s=getSub(a.u,t.k),st=stat(a.u,t.k);
+    h+='<div class="row" style="margin-top:8px"><span>'+t.e+' '+t.n+'</span><span><span class="chip '+ST[st][1]+'">'+ST[st][0]+'</span></span></div>';
+    if(s)h+='<div class="row" style="margin-top:6px"><a style="color:var(--pri2);word-break:break-all" href="'+esc(s.url)+'" target="_blank" rel="noopener">Buka tautan</a><span><button class="sec" style="padding:6px 12px" onclick="setStatus(\''+a.u+'\',\''+t.k+'\',\'approved\')">Setujui</button> <button class="sec" style="padding:6px 12px" onclick="setStatus(\''+a.u+'\',\''+t.k+'\',\'revise\')">Revisi</button></span></div><input id="n_'+a.u+'_'+t.k+'" placeholder="Catatan revisi (wajib jika meminta revisi)" value="'+esc(s.note||'')+'" style="margin-top:6px;padding:8px 12px">';
+   });
+   h+='</div>';
+  });
+  h+='</div>';
+ }
+ if(tab==='belum'){
+  var list=U.filter(function(a){return TYPES.some(function(t){return stat(a.u,t.k)==='none'})});
+  h+='<div class="card"><h3>Belum mengumpulkan ('+list.length+')</h3>'+(list.length?'':'<p class="muted">Semua peserta sudah mengumpulkan.</p>');
+  list.forEach(function(a){var m=TYPES.filter(function(t){return stat(a.u,t.k)==='none'}).map(function(t){return t.n}).join(', ');
+   h+='<div style="border-top:1px solid var(--line);padding:12px 0"><b>'+esc(a.name)+'</b> <span class="muted">· '+esc(a.school)+'</span><div class="muted">Belum: '+m+'</div><a style="color:var(--pri2)" target="_blank" rel="noopener" href="https://wa.me/'+String(a.wa).replace(/^0/,'62').replace(/\D/g,'')+'?text='+encodeURIComponent('Yth. Ibu/Bapak '+a.name+',\n\nKami mengingatkan bahwa laporan RTL APHTC berikut belum dikumpulkan:\n'+TYPES.filter(function(t){return stat(a.u,t.k)==='none'}).map(function(t,i){return (i+1)+'. '+t.n}).join('\n')+'\n\nMohon segera mengunggah tautan buktinya di SIMPEL RTL sebelum batas akhir '+DB.deadline.split('-').reverse().join('/')+'. Terima kasih.\n\nTPK GIS Kabupaten Serang')+'">Ingatkan via WhatsApp</a></div>'});
+  h+='</div>';
+ }
+ if(tab==='akun'){
+  h+='<div class="card"><h3>Tambah akun peserta</h3><p class="muted">Satu baris satu peserta: <b>Nama, Sekolah, Kecamatan, No. WhatsApp</b>. Username dan password dibuat otomatis. Jika ingin menentukan sendiri, tambahkan di akhir baris: , username, password.</p><textarea id="bulk" placeholder="Siti Aminah, SDN 1 Ciruas, Ciruas, 081234567890"></textarea><button style="margin-top:16px" onclick="mkAccounts()">Buat akun</button></div>';
+  h+='<h3 style="margin:24px 0 12px;font-size:22px">Daftar akun ('+N+')</h3><div class="card scroll"><table><tr><th>Username</th><th>Nama</th><th>Sekolah</th><th>Kecamatan</th><th></th></tr>'+(N?U.map(function(a){return '<tr><td>'+esc(a.u)+'</td><td>'+esc(a.name)+'</td><td>'+esc(a.school)+'</td><td>'+esc(a.kec)+'</td><td><button class="sec" style="padding:6px 12px" onclick="resetPw(\''+a.u+'\')">Reset</button></td></tr>'}).join(''):'<tr><td colspan="5" class="muted">Belum ada akun.</td></tr>')+'</table></div>';
+ }
+ return h+foot()+'</div>';
+}
+function userView(){
+ var nav='<button class="'+(view==='home'?'on':'')+'" onclick="view=\'home\';render()">🏠 Beranda</button>'+TYPES.map(function(t){return '<button class="'+(view===t.k?'on':'')+'" onclick="view=\''+t.k+'\';render()">'+t.e+' '+t.n+'</button>'}).join('');
+ var h='<div class="wrap"><div class="nav">'+nav+'</div>';
+ if(view==='home'){
+  var sent=TYPES.filter(function(t){return stat(me.u,t.k)!=='none'}).length,ok=TYPES.filter(function(t){return stat(me.u,t.k)==='approved'}).length;
+  h+='<div class="hero"><h2>Pengumpulan Laporan RTL APHTC</h2><p>Digitalisasi Pembelajaran · TPK GIS Kabupaten Serang</p><p><b>Teknologi Bersahabat, Anak SD Hebat!</b></p><span class="pill">⏰ Batas pengumpulan: '+daysLeft()+' hari lagi</span><span class="pill">📜 Sertifikat setelah 5 laporan lengkap</span></div>';
+  h+='<div class="card"><h3>Halo, '+esc(me.name)+'</h3><p class="muted">'+esc(me.school||'')+' · Kec. '+esc(me.kec||'-')+'</p><p><b>'+sent+' dari 5</b> laporan dikirim · '+ok+' disetujui</p><div class="bar"><i style="width:'+pct(sent,5)+'%;background:var(--pri)"></i></div></div>';
+  h+='<h3 style="font-size:22px;margin:24px 0 12px">Status laporan saya</h3><div class="card">'+TYPES.map(function(t){var s=stat(me.u,t.k),sb=getSub(me.u,t.k);return '<div class="row" style="padding:10px 0"><span>'+t.e+' '+t.n+'</span><span class="chip '+ST[s][1]+'">'+ST[s][0]+'</span></div>'+(s==='revise'&&sb.note?'<div class="note">Catatan revisi: '+esc(sb.note)+'</div>':'')}).join('')+'<button style="margin-top:12px" onclick="view=\'video\';render()">📤 Unggah link bukti</button></div>';
+ }else{
+  var t=TYPES.filter(function(x){return x.k===view})[0],s=getSub(me.u,t.k),st=stat(me.u,t.k);
+  h+='<div class="hero"><h2>'+t.e+' '+t.n+'</h2><p>'+t.sub+'</p></div><div class="card"><p class="muted">'+t.d+'</p><p>Status: <span class="chip '+ST[st][1]+'">'+ST[st][0]+'</span></p>'+(st==='revise'&&s.note?'<div class="note"><b>Catatan revisi dari fasilitator:</b><br>'+esc(s.note)+'</div>':'')+(s?'<p class="muted" style="word-break:break-all">Tautan terkirim: '+esc(s.url)+'</p>':'')+'<label for="lnk">'+t.l+'</label><input id="lnk" type="url" placeholder="https://"><button class="full" style="width:auto" onclick="submitLink(\''+t.k+'\')">Kirim link bukti</button></div>';
+ }
+ return h+foot()+'</div>';
+}
+function modalView(){
+ return '<div class="modal"><div class="sheet"><h3 style="margin-top:0">Akun berhasil dibuat</h3><p class="muted">Catat dan bagikan sekarang. Password tidak bisa dilihat lagi nanti (hanya bisa direset).</p><div class="scroll"><table><tr><th>Nama</th><th>Username</th><th>Password</th></tr>'+modal.map(function(m){return '<tr><td>'+esc(m.name)+'</td><td>'+esc(m.u)+'</td><td>'+esc(m.p)+'</td></tr>'}).join('')+'</table></div><div class="row" style="margin-top:20px;flex-wrap:nowrap"><button style="flex:1" onclick="copyModal()">Salin</button><button class="sec" style="flex:1" onclick="modal=null;render()">Tutup</button></div></div></div>';
+}
+function render(){
+ var h=!me?loginView():topbar()+(me.admin?adminView():userView());
+ if(modal)h+=modalView();
+ $('app').innerHTML=h;
+ var lp=$('lp');if(lp)lp.addEventListener('keydown',function(e){if(e.key==='Enter')login()});
+}
+render();
+</script>
+</body>
+</html>
